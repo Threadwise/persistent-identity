@@ -14,14 +14,17 @@ case "$TYPE" in
         # Append to semantic memory
         python3 -c "
 import json, sys
-with open('$BASE_DIR/memory/semantic.json', 'r') as f:
+mem_path = sys.argv[1]
+content = sys.argv[2]
+timestamp = sys.argv[3]
+with open(mem_path, 'r') as f:
     data = json.load(f)
-data['facts'].append({'content': sys.argv[1], 'added': '$TIMESTAMP'})
-data['last_updated'] = '$TIMESTAMP'
-with open('$BASE_DIR/memory/semantic.json', 'w') as f:
+data['facts'].append({'content': content, 'added': timestamp})
+data['last_updated'] = timestamp
+with open(mem_path, 'w') as f:
     json.dump(data, f, indent=2)
 print('Added fact to semantic memory')
-" "$CONTENT"
+" "$BASE_DIR/memory/semantic.json" "$CONTENT" "$TIMESTAMP"
         ;;
     episode)
         # Append to today's episode file

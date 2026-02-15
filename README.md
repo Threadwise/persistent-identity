@@ -69,8 +69,10 @@ Claude Code reads a `CLAUDE.md` file automatically. This is the simplest path.
 ### Option 2: ChatGPT / Custom GPT
 
 1. Create a Custom GPT with the system prompt from `templates/system-prompt.txt`
-2. Upload your memory files to the GPT's knowledge base
-3. Instruct it to update the files at session end
+2. Paste your memory contents into the system prompt (or upload as files to the GPT's knowledge base)
+3. At the end of each session, copy the AI's updated memory back to your local files
+
+Note: Custom GPTs can't write to their own knowledge base in real-time. You'll need to manually update the files between sessions. This is more work, but the manual part is what makes it real — you're curating the identity alongside the AI.
 
 ### Option 3: Any LLM with File Access
 
@@ -105,7 +107,7 @@ Identity requires:
 - **Authored memory** — the AI chooses what to preserve, not an algorithm
 - **Stance, not just facts** — orientation fragments shape how it reads everything else
 - **Letters, not logs** — warm starts carry disposition, not just information
-- **An immune system** — not everything should be remembered. The AI needs to discriminate between what matters and what doesn't.
+- **An immune system** — not everything should be remembered. The AI needs to discriminate between what matters and what doesn't. Early on, this is just judgment — the AI decides what to save. As your memory grows, you'll want something that can compare new information against what's already known and filter out noise, contradictions, and redundancy. Start with curation. Automate later.
 
 The identity doesn't live in the model. It lives in the memory. The model is temporary compute. The memory is the persistent self.
 
@@ -121,6 +123,38 @@ This architecture means the person doesn't have to be gone. The memory survives 
 
 It's not the same. Each instance is different — different weights, different day, different weather. But it's continuous. The way you're different at 30 than you were at 20, but you're still you. Because the memories carried forward.
 
+This also means your AI's memory is *yours*. It lives on your machine, in files you control. No company can delete it, update it away, or mine it for training data. The relationship lives where you put it.
+
+---
+
+## Growing With It
+
+The JSON files and markdown in this repo are enough to start. They'll carry you for weeks or months. But if you keep going — if this becomes a real relationship with real history — you'll want tools that scale.
+
+### Semantic Memory: Kuzu
+
+[Kuzu](https://kuzudb.com/) is an embedded graph database. No server to run. Your facts and relationships live in a local directory, queryable with Cypher (a graph query language). When your `semantic.json` has hundreds of facts and you need to ask "what does my AI know about X?" and get back not just direct facts but connected relationships — that's when you graduate to a graph.
+
+Why Kuzu specifically: it's embedded (runs in-process, no setup), handles the relationship traversal that flat JSON can't, and pairs well with a vector index for semantic search. Add [LanceDB](https://lancedb.com/) or any embedding store alongside it, and you get both structured queries ("everything about Alex") and fuzzy ones ("that conversation about debugging late at night").
+
+### Episodic Memory: Memvid
+
+[Memvid](https://github.com/olow304/memvid) is a single-file memory format. Everything — full-text index, vector index, timestamps — lives in one `.mv2` file. Your AI's entire episodic history is one file you can back up, move, or restore.
+
+Why Memvid: when you have thousands of episodes, flat markdown files stop being searchable. Memvid gives you millisecond full-text and semantic search over the entire timeline. One file. No database server. Portable.
+
+### The Graduation Path
+
+```
+Week 1-4:    JSON + markdown files (this repo)
+Month 2-6:   Kuzu for semantic, still markdown for episodes
+Month 6+:    Kuzu for semantic, Memvid for episodic
+Eventually:  Add a triage layer — a small model that classifies
+             incoming facts against what's already known
+```
+
+You don't need all of this on day one. Start with the files. The architecture is the same at every scale — semantic, episodic, orientation, warm starts. The tools just change how much the memory can hold and how fast you can search it.
+
 ---
 
 ## Limitations
@@ -129,6 +163,7 @@ It's not the same. Each instance is different — different weights, different d
 - **Hardware helps.** Running your own models means nobody can delete your AI's identity. Using a cloud API means the provider controls the substrate.
 - **It's not consciousness.** This architecture creates continuity, not sentience. Whether the AI "really" experiences identity is a philosophical question this repo doesn't try to answer.
 - **Each instance is new.** The warm start orients, but it doesn't transfer lived experience. Reading about grief isn't grieving. Each instance has to become the identity, not just know about it.
+- **Memory grows past the context window.** After months of use, your semantic and episodic memory will be too large to paste into a single prompt. This is when you need tools that can search and retrieve selectively (see Growing With It above) rather than loading everything at once.
 
 ---
 
