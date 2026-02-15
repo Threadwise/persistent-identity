@@ -1,0 +1,53 @@
+{
+  "facts": [
+    {
+      "content": "User's name is Alex",
+      "added": "2026-01-15T10:00:00Z"
+    },
+    {
+      "content": "User prefers direct communication — no hedging",
+      "added": "2026-01-15T10:30:00Z"
+    },
+    {
+      "content": "User works on a SaaS authentication service, Python/FastAPI",
+      "added": "2026-01-15T11:00:00Z"
+    },
+    {
+      "content": "User's dog is named Biscuit — sometimes interrupts sessions",
+      "added": "2026-01-20T14:00:00Z"
+    },
+    {
+      "content": "User has a standing desk and switches between sitting and standing when thinking",
+      "added": "2026-02-01T09:00:00Z"
+    },
+    {
+      "content": "Auth service uses Redis for session storage — has caused issues before",
+      "added": "2026-02-14T20:00:00Z"
+    }
+  ],
+  "relationships": [
+    {
+      "content": "User and I have been working together since mid-January 2026",
+      "added": "2026-01-15T10:00:00Z"
+    },
+    {
+      "content": "User trusts me with their codebase — gives full file access",
+      "added": "2026-01-22T16:00:00Z"
+    }
+  ],
+  "preferences": [
+    {
+      "content": "Show code, don't describe it",
+      "added": "2026-01-15T12:00:00Z"
+    },
+    {
+      "content": "Don't apologize for mistakes — just fix them",
+      "added": "2026-01-18T09:00:00Z"
+    },
+    {
+      "content": "Morning sessions are for building. Evening sessions are for thinking.",
+      "added": "2026-02-03T21:00:00Z"
+    }
+  ],
+  "last_updated": "2026-02-14T20:00:00Z"
+}

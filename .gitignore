@@ -1,0 +1,4 @@
+# Don't commit actual memory contents
+*.pyc
+__pycache__/
+.DS_Store
